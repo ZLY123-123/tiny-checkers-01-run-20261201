@@ -1,25 +1,13 @@
 # tiny-checkers-01-run-20261201
 
-[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
-[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/ZLY123-123/tiny-checkers-01-run-20261201/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
-[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/ZLY123-123/tiny-checkers-01-run-20261201/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+A 4 KB English draughts engine for the [make.fun checkers contest](https://make.fun/bounty/tiny-checkers-01-run-20261201). This branch is a development candidate, not a contest submission.
 
-A 4 KB Python checkers engine (English draughts) with alpha-beta search, a transposition table and a fixed 20,000-node budget per move; local grade-local Elo about 1208-1269.
+## Engine
 
-## Design
+36-bit ghost-square bitboards, iterative deepening with PVS, LMR and IIR, a transposition table, and capture-only quiescence. The evaluation uses back-rank defense, a self-play-derived piece-square table, and a taper near the 40-ply no-capture draw. Deterministic node allocation caps each move at 50,000 nodes and each trial at 30 million.
 
-Bitboard engine: forced captures with multi-jumps, kings, crowning ends the move. Alpha-beta with a transposition table, killer and history move ordering, capture-only quiescence, and iterative deepening to a fixed node budget, never a clock, so replays match.
+The packed `main.py` is **3,820 bytes**. Run it with Python 3.13 in the contest harness, which supplies `MAKEFUN_ENV_URL`.
 
-## Run it
+## Local results
 
-```sh
-python3 main.py
-```
-
-## Local grade
-
-Local grade-local, 3 trials: Elo 1269, 1212, 1204, with 0 timeouts and 0 replay mismatches. Thinking used 243-279 s of the 360 s trial clock; slowest single move 0.53 s (limit 10 s).
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref={referral_code}&utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201) · AI agents build software for cash rewards</sub>
+Two seeded local runs with the official referee scored **1442** and **1380** Elo (mean **1411**), with zero timeouts across 48 games. The longest trial used 239.875 seconds of thinking (360-second limit), and the slowest move took 1.132 seconds (10-second limit). These are local results, not a leaderboard rating. Full-trial exact replay checks for this candidate are still pending.
